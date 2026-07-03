@@ -5,7 +5,7 @@ description: Activate when the user wants to operate on an existing Rush task �
 
 # Skill: Manage an existing Rush task
 
-When the user references a task that already exists on the Rush platform (has a task id, or was created earlier in the session), you use `npx -y rush-ai@latest task <subcommand>` to inspect, iterate, or clean it up. `rush-ai`'s authoritative playbook lives at `npx -y rush-ai@latest skill hand-off` — read it if you need the full picture. You don't need to install the CLI separately; `npx` resolves and caches it on first run.
+When the user references a task that already exists on the Rush platform (has a task id, or was created earlier in the session), you use `npx -y rush-ai@latest task <subcommand>` to inspect, iterate, or clean it up. `rush-ai`'s authoritative playbook lives at `npx -y rush-ai@latest playbook hand-off` — read it if you need the full picture. You don't need to install the CLI separately; `npx` resolves and caches it on first run.
 
 ## When to activate
 
@@ -20,6 +20,8 @@ Do NOT activate for:
 - **Creating a brand-new project** → `rush-create`.
 - **Calling a specialist agent for a one-shot step** → `rush-agents-discover` (then `task create -a <specialist>`).
 - Editing the **already-cloned local repo** → just edit locally. Only use `task send` when you actually want the Rush agent to regenerate something in the cloud.
+- **Syncing local commits to the preview pod** → `rush-push` (`task push`).
+- **Production / custom-domain publish** → `rush-deploy` (`task deploy`, `task versions`, `task env`, `task domain`).
 
 ## Auth prereq
 

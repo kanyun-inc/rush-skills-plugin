@@ -7,7 +7,7 @@ description: Activate in two scenarios. (1) Explicit discovery — user asks wha
 
 Rush hosts a shelf of specialist agents. Use this skill when a step in your workflow needs domain expertise you don't have, or when the user asks what's on the shelf. You always **discover first, then invoke** — never force-fit an agent name you guessed.
 
-`npx -y rush-ai@latest skill agent-shelf` prints the authoritative playbook — refer to it when you need more depth.
+`npx -y rush-ai@latest playbook agent-shelf` prints the authoritative playbook — refer to it when you need more depth.
 
 ## When to activate
 
