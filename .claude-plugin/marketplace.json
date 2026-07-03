@@ -22,7 +22,7 @@
     },
     {
       "name": "rush-ai",
-      "description": "Rush 平台全流程交互 — 创建新项目、管理已有任务、发现专业 agent 和 MCP 资源。封装 rush-ai CLI，在合适场景自动激活。",
+      "description": "Rush 平台全流程交互 — 创建新项目、管理已有任务、本地项目接入与推送、生产发布、发现专业 agent 和 MCP 资源、安装登录诊断。封装 rush-ai CLI，在合适场景自动激活。",
       "category": "development",
       "source": "./plugins/rush-ai",
       "homepage": "https://github.com/kanyun-inc/rush-plugin"

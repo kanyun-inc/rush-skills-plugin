@@ -1,6 +1,6 @@
 ---
 name: rush-mcp-discover
-description: Activate when the user wants to discover which MCP servers are available on the Rush platform, or inspect the tools an MCP server exposes. Triggers include "rush 上有哪些 MCP"、"找个能访问 X 的 MCP"、"这个 MCP server 有什么工具"、"list MCP servers"、"rush mcp tools". Uses `npx -y rush-ai@latest mcp list / list-tools`. Do NOT use for local MCP config (that's IDE-level settings.json) or for running the Rush MCP bridge (`npx -y rush-ai@latest mcp serve`, which is a one-time install step).
+description: Activate when the user wants to discover which MCP servers are available on the Rush platform, inspect the tools an MCP server exposes, or install a Rush-registry MCP into their local Claude Desktop / Claude Code. Triggers include "rush 上有哪些 MCP"、"找个能访问 X 的 MCP"、"这个 MCP server 有什么工具"、"把这个 MCP 装到我本地 / 装到 Claude Code"、"list MCP servers"、"rush mcp tools"、"install this MCP". Uses `npx -y rush-ai@latest mcp list / list-tools / install / uninstall`. Do NOT use for hand-editing other clients' MCP settings (Cursor 等非 Claude 客户端的 settings.json) or for running the Rush MCP bridge (`npx -y rush-ai@latest mcp serve`, which is a one-time install step).
 ---
 
 # Skill: Discover MCP servers on the Rush platform
@@ -12,11 +12,12 @@ Rush hosts a library of MCP servers that Rush agents can tap into (Jira, Octopus
 - User asks "Rush 上有哪些 MCP 能用".
 - User asks "有没有能访问 X 的 MCP"（Jira / Octopus / internal DB / etc.）.
 - User wants to see what tools a particular MCP server exposes.
+- User wants a Rush-registry MCP installed into their local Claude Desktop / Claude Code.
 - You're building a `task create` prompt and need to pick which MCP(s) to pass to `--mcp`.
 
 Do NOT activate for:
 
-- **Local Claude Code / Cursor MCP configuration** — that's `settings.json` / IDE-level, not Rush. Use the IDE's own docs.
+- **Hand-editing MCP config for non-Claude clients** (Cursor 等) — `mcp install` only targets `claude-desktop` / `claude-code`; other clients follow their own docs.
 - **Running the Rush MCP bridge** (`npx -y rush-ai@latest mcp serve`) — one-time setup, put the command in README / install docs, not in a triggered skill.
 - Generic "what is MCP" questions — those are docs questions.
 
@@ -59,6 +60,17 @@ npx -y rush-ai@latest task send <id> -p "<prompt>" --mcp <server-id> --json
 ```
 
 Comma-separate multiple server ids: `--mcp id1,id2`.
+
+### 4. Install into local Claude Desktop / Claude Code (if the user wants it locally)
+
+```bash
+npx -y rush-ai@latest mcp install <mcp-id> --target claude-code -y
+# --target claude-desktop,claude-code (default: both)
+# --set KEY=value  to provide credentials non-interactively
+npx -y rush-ai@latest mcp uninstall <mcp-id> --target claude-code
+```
+
+Confirm with the user before installing (it edits their local Claude config), and remind them to restart Claude Code / Desktop for the new server to load.
 
 ## Example: "rush 上有没有能查 Jira 的 MCP"
 
